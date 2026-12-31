@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paso a Nivel · Trenes lentos de la costa a la nieve</title>
+<meta name="description" content="Portada de una compañía ficticia de trenes lentos: conduce el tren con la rueda, el dedo o las flechas y detén cada vagón para abrirlo.">
+<meta name="author" content="Pepe Alvar">
+<meta name="theme-color" content="#fbcba0">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="canonical" href="https://virtuanista.github.io/paso-a-nivel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Paso a Nivel">
+<meta property="og:description" content="Un tren que es el menú: condúcelo y detén cada vagón para abrirlo.">
+<meta property="og:url" content="https://virtuanista.github.io/paso-a-nivel/">
+<meta property="og:image" content="https://virtuanista.github.io/paso-a-nivel/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un tren mostaza y cobalto cruza un paisaje de cartel ferroviario">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fuentes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="js/principal.js"></script>
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<header>
+  <button id="marca" class="marca" type="button" aria-label="Paso a Nivel, volver a la portada">Paso a Nivel</button>
+  <p class="marcha"><span id="lugar">Costa</span><span class="velocidad"><b id="velocidad">0</b> km/h</span></p>
+  <button id="sonido" class="sonido" type="button" aria-pressed="false" aria-label="Sonido del tren">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="ondas" d="M16 8.5q3 3.500 0 7M18.500 5.500q5.500 6.500 0 13"/><path class="tachado" d="m16 9 6 6m0-6-6 6"/></svg>
+  </button>
+</header>
+
+<main aria-live="polite">
+  <section class="rotulo portada" data-parada="0">
+    <h1>Paso a Nivel</h1>
+    <div class="arranque">
+      <button id="salida" class="salida" type="button">Dar la salida</button>
+      <div class="invita">
+        <p class="lema">Trenes lentos, de la costa a la nieve.</p>
+        <p class="pista"><span class="raton">Mueve el tren con la rueda, arrastrando o con <kbd>←</kbd> <kbd>→</kbd></span><span class="dedo">Arrastra el tren con el dedo</span><br>Suéltalo y parará en un vagón.</p>
+      </div>
+    </div>
+  </section>
+  <section class="rotulo" data-parada="1">
+    <h2>Coche cama</h2>
+    <p class="lema">Duerme con el mar al lado.</p>
+    <div class="detalle">
+      <p class="texto">Doce literas, sábanas de algodón y una manta por si refresca. Vamos tan despacio que nadie se cae de la de arriba.</p>
+      <p class="dato">Silencio desde las 22:00</p>
+    </div>
+  </section>
+  <section class="rotulo" data-parada="2">
+    <h2>Restaurante</h2>
+    <p class="lema">Sopa caliente y ninguna prisa.</p>
+    <div class="detalle">
+      <p class="texto">Pan del trigal que ves pasar, sopa del día y tarta de ciruela. La sobremesa dura hasta la montaña.</p>
+      <p class="dato">Cocina abierta todo el trayecto</p>
+    </div>
+  </section>
+  <section class="rotulo" data-parada="3">
+    <h2>Mirador</h2>
+    <p class="lema">Aquí se viene a mirar.</p>
+    <div class="detalle">
+      <p class="texto">Techo de cristal, butacas giradas hacia la nieve y prismáticos para compartir. El mejor asiento es cualquiera.</p>
+      <p class="dato">Sin reserva: siéntate donde quieras</p>
+    </div>
+  </section>
+  <section class="rotulo" data-parada="4">
+    <h2>Furgón</h2>
+    <p class="lema">Cabe todo menos la prisa.</p>
+    <div class="detalle">
+      <p class="texto">Bicicletas, baúles, un contrabajo y, hoy, una gallina con billete. Lo cuidamos en ruta y te lo bajamos al andén.</p>
+      <p class="dato">Equipaje sin límite de bultos</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Vagones del tren">
+    <div class="via" aria-hidden="true"></div>
+    <div class="via marcador" aria-hidden="true"><i id="testigo"></i></div>
+    <button type="button" data-ir="0">Máquina</button>
+    <button type="button" data-ir="1">Cama</button>
+    <button type="button" data-ir="2">Restaurante</button>
+    <button type="button" data-ir="3">Mirador</button>
+    <button type="button" data-ir="4">Furgón</button>
+  </nav>
+  <p class="firma">Compañía ficticia. Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a></p>
+</footer>
+<noscript><p class="sin-js">Este tren necesita JavaScript para ponerse en marcha.</p></noscript>
+</body>
+</html>
